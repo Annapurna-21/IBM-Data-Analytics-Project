@@ -1,0 +1,61 @@
+student_id,name,branch,cgpa,placed,company,package_lpa,offer_type
+STU1001,Aarav Sharma,CSE,9.42,Yes,Google,45.0,On-Campus
+STU1002,Ananya Verma,CSE,9.18,Yes,Microsoft,32.0,On-Campus
+STU1003,Rohan Kulkarni,IT,8.95,Yes,Amazon,28.5,Off-Campus
+STU1004,Priya Nair,CSE,8.84,Yes,IBM,14.5,On-Campus
+STU1005,Vikramaditya Rao,ECE,8.71,Yes,Qualcomm,19.0,On-Campus
+STU1006,Sneha Iyer,IT,8.63,Yes,IBM,13.8,On-Campus
+STU1007,Karthik Subramanian,CSE,8.55,Yes,Atlassian,26.0,Off-Campus
+STU1008,Meera Joshi,ECE,8.40,Yes,Texas Instruments,16.5,On-Campus
+STU1009,Aditya Deshmukh,CSE,8.32,Yes,Adobe,22.0,On-Campus
+STU1010,Divya Menon,IT,8.25,Yes,Cisco,15.2,On-Campus
+STU1011,Siddharth Malhotra,EE,8.19,Yes,Schneider Electric,10.5,On-Campus
+STU1012,Kavya Reddy,CSE,8.12,Yes,Oracle,16.0,On-Campus
+STU1013,Nikhil Gupta,ME,8.08,Yes,Tata Motors,8.5,On-Campus
+STU1014,Pooja Hegde,IT,7.98,Yes,Deloitte,9.6,On-Campus
+STU1015,Arjun Chatterjee,CSE,7.94,Yes,IBM,12.0,On-Campus
+STU1016,Riya Banerjee,ECE,7.89,Yes,Intel,15.8,Off-Campus
+STU1017,Manish Tiwari,CE,7.82,Yes,L&T Construction,7.5,On-Campus
+STU1018,Shreya Kapoor,CSE,7.78,Yes,Accenture,8.8,On-Campus
+STU1019,Harshvardhan Singh,IT,7.74,Yes,SAP Labs,14.0,On-Campus
+STU1020,Nandini Pillai,ECE,7.68,Yes,Bosch,9.2,On-Campus
+STU1021,Abhishek Mishra,EE,7.62,Yes,Siemens,9.8,On-Campus
+STU1022,Tanvi Saxena,CSE,7.59,Yes,Infosys,7.2,On-Campus
+STU1023,Pranav Nambiar,ME,7.55,Yes,Mahindra & Mahindra,8.0,On-Campus
+STU1024,Ishita Chatterjee,IT,7.51,Yes,TCS Digital,7.6,On-Campus
+STU1025,Varun Choudhary,CSE,7.48,Yes,Wipro,6.5,On-Campus
+STU1026,Aishwarya Shenoy,ECE,7.45,Yes,IBM,11.5,On-Campus
+STU1027,Deepak Yadav,CE,7.40,Yes,Tata Projects,6.8,On-Campus
+STU1028,Swati Deshpande,IT,7.36,Yes,Capgemini,7.5,On-Campus
+STU1029,Gaurav Mehta,EE,7.31,Yes,ABB Group,9.0,Off-Campus
+STU1030,Ritika Agarwal,CSE,7.28,Yes,Cognizant,6.8,On-Campus
+STU1031,Saurabh Joshi,ME,7.22,Yes,Bosch,8.2,Off-Campus
+STU1032,Ankita Bose,ECE,7.19,Yes,Accenture,7.5,On-Campus
+STU1033,Rahul Bhatia,IT,7.15,Yes,TCS Digital,7.6,On-Campus
+STU1034,Neha Sinha,CSE,7.11,Yes,Deloitte,9.0,On-Campus
+STU1035,Yashwant Patil,CE,7.05,Yes,L&T Construction,7.2,On-Campus
+STU1036,Pallavi Kulkarni,EE,7.02,Yes,Infosys,6.5,On-Campus
+STU1037,Tushar Verma,CSE,6.98,Yes,IBM,10.8,Off-Campus
+STU1038,Simran Kaur,IT,6.94,Yes,Wipro,6.5,On-Campus
+STU1039,Kunal Shah,ECE,6.89,Yes,Cognizant,6.4,On-Campus
+STU1040,Madhuri Rao,ME,6.85,Yes,Tata Motors,7.8,On-Campus
+STU1041,Devansh Jain,CSE,6.81,Yes,Capgemini,7.0,Off-Campus
+STU1042,Bhavna Nair,IT,6.76,Yes,Accenture,7.2,On-Campus
+STU1043,Rakesh Kumar,EE,6.72,Yes,TCS,6.0,On-Campus
+STU1044,Preeti Sharma,ECE,6.68,Yes,Infosys,6.2,Off-Campus
+STU1045,Sandeep Menon,CE,6.63,Yes,UltraTech,6.4,On-Campus
+STU1046,Garima Mishra,CSE,6.58,Yes,TCS,6.2,On-Campus
+STU1047,Mohit Chawla,IT,6.52,Yes,Cognizant,6.0,Off-Campus
+STU1048,Aditi Joshi,ME,6.48,Yes,Mahindra & Mahindra,7.51,Off-Campus
+STU1049,Akash Pandey,ME,6.42,No,-,0,None
+STU1050,Chitra Subramanian,CE,6.38,No,-,0,None
+STU1051,Dinesh Solanki,EE,6.31,No,-,0,None
+STU1052,Farhan Siddiqui,ECE,6.25,No,-,0,None
+STU1053,Hemant Rathore,ME,6.19,No,-,0,None
+STU1054,Jhanvi Trivedi,CE,6.14,No,-,0,None
+STU1055,Lokesh Sharma,EE,6.08,No,-,0,None
+STU1056,Mrunal Gokhale,IT,6.02,No,-,0,None
+STU1057,Omkar Shinde,ME,5.95,No,-,0,None
+STU1058,Parul Dubey,CE,5.88,No,-,0,None
+STU1059,Tarun Bansal,ECE,5.80,No,-,0,None
+STU1060,Uday Kiran,EE,5.72,No,-,0,None

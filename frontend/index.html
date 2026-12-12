@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Placement Analytics | IBM SkillsBuild</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#overview" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M3 3v18h18" />
+            <path d="M18 17V9" />
+            <path d="M13 17V5" />
+            <path d="M8 17v-3" />
+          </svg>
+        </span>
+        <div class="brand-text">
+          <span class="brand-title">College Placement Analytics</span>
+          <span class="brand-subtitle">IBM SkillsBuild Dashboard</span>
+        </div>
+      </a>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#overview" class="nav-link active">Overview</a>
+        <a href="#analytics" class="nav-link">Analytics</a>
+        <a href="#directory" class="nav-link">Students</a>
+        <div class="nav-actions">
+          <button type="button" class="btn btn-outline" id="exportCsvBtn" title="Download placement_data.csv">
+            Export CSV
+          </button>
+          <button type="button" class="btn btn-outline" id="resetDataBtn" title="Reset Dataset">
+            Reset Data
+          </button>
+          <button type="button" class="btn btn-primary" id="openAddModalBtn">
+            + Add Record
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-container">
+    <!-- Status / Backend Connection Indicator -->
+    <div class="status-strip" id="statusStrip">
+      <div class="status-info">
+        <span class="status-dot" id="apiStatusDot"></span>
+        <span id="apiStatusText">Connecting to Placement API...</span>
+      </div>
+      <div class="status-meta" id="lastUpdatedText">Academic Year 2025–26</div>
+    </div>
+
+    <!-- KPI Section -->
+    <section id="overview" class="kpi-grid" aria-label="Key Performance Indicators">
+      <article class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-label">Overall Placement Rate</span>
+          <span class="kpi-badge badge-blue" id="kpiPlacedCount">48 / 60 Placed</span>
+        </div>
+        <div class="kpi-value" id="kpiPlacementRate">80.0%</div>
+        <p class="kpi-subtext" id="kpiUnplacedText">12 students currently seeking offers</p>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-label">Average Salary Package</span>
+          <span class="kpi-badge badge-green">Placed Cohort</span>
+        </div>
+        <div class="kpi-value" id="kpiAvgPackage">12.44 <small>LPA</small></div>
+        <p class="kpi-subtext" id="kpiMedianText">Median package: 10.50 LPA</p>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-label">Highest Salary Package</span>
+          <span class="kpi-badge badge-purple" id="kpiTopBranch">CSE</span>
+        </div>
+        <div class="kpi-value" id="kpiMaxPackage">45.0 <small>LPA</small></div>
+        <p class="kpi-subtext" id="kpiTopCompany">Offered by Top Tech Recruiter</p>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-label">Recruiting Partners</span>
+          <span class="kpi-badge badge-amber" id="kpiOfferRatio">On vs Off-Campus</span>
+        </div>
+        <div class="kpi-value" id="kpiCompanyCount">18 <small>Companies</small></div>
+        <p class="kpi-subtext" id="kpiCampusSplit">38 On-Campus • 10 Off-Campus</p>
+      </article>
+    </section>
+
+    <!-- Charts Section -->
+    <section id="analytics" class="charts-section">
+      <div class="section-header">
+        <div>
+          <h2>Placement Analytics & Insights</h2>
+          <p>Interactive breakdown across academic branches, salary packages, recruiters, and CGPA correlation.</p>
+        </div>
+      </div>
+
+      <div class="charts-grid-top">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Branch Placement Rate (%)</h3>
+            <span class="chart-tag">Bar Chart</span>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="branchRateChart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Branch Average Package (LPA)</h3>
+            <span class="chart-tag">Bar Chart</span>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="branchPackageChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="charts-grid-bottom">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Top Recruiters</h3>
+            <span class="chart-tag">Horizontal Bar</span>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="topRecruitersChart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Offer Type Split</h3>
+            <span class="chart-tag">Doughnut</span>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="offerTypeChart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card chart-card-wide">
+          <div class="chart-header">
+            <h3>CGPA vs Salary Package (LPA)</h3>
+            <span class="chart-tag">Scatter Correlation</span>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="cgpaSalaryChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Student Records Table Section -->
+    <section id="directory" class="directory-section">
+      <div class="directory-header">
+        <div>
+          <h2>Student Placement Directory</h2>
+          <p>Search by student name or company, filter by branch or placement status, and manage records.</p>
+        </div>
+        <div class="table-count-pill" id="tableCountBadge">Showing 60 of 60 students</div>
+      </div>
+
+      <!-- Filters Bar -->
+      <div class="filters-bar">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Search by student name, ID, or company..." aria-label="Search students" />
+        </div>
+
+        <div class="filter-controls">
+          <select id="branchFilter" aria-label="Filter by Branch">
+            <option value="ALL">All Branches</option>
+            <option value="CSE">CSE</option>
+            <option value="IT">IT</option>
+            <option value="ECE">ECE</option>
+            <option value="EE">EE</option>
+            <option value="ME">ME</option>
+            <option value="CE">CE</option>
+          </select>
+
+          <select id="statusFilter" aria-label="Filter by Placement Status">
+            <option value="ALL">All Statuses</option>
+            <option value="Yes">Placed (Yes)</option>
+            <option value="No">Unplaced (No)</option>
+          </select>
+
+          <select id="offerTypeFilter" aria-label="Filter by Offer Type">
+            <option value="ALL">All Offer Types</option>
+            <option value="On-Campus">On-Campus</option>
+            <option value="Off-Campus">Off-Campus</option>
+          </select>
+
+          <button type="button" class="btn btn-ghost" id="clearFiltersBtn">Clear Filters</button>
+        </div>
+      </div>
+
+      <!-- Responsive Table -->
+      <div class="table-container">
+        <table class="data-table" id="studentsTable">
+          <thead>
+            <tr>
+              <th>Student ID</th>
+              <th>Name</th>
+              <th>Branch</th>
+              <th>CGPA</th>
+              <th>Status</th>
+              <th>Company</th>
+              <th>Package (LPA)</th>
+              <th>Offer Type</th>
+              <th class="text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="studentsTableBody">
+            <!-- Populated dynamically via JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination Controls -->
+      <div class="pagination-bar" id="paginationBar">
+        <span class="pagination-info" id="paginationInfo">Page 1 of 1</span>
+        <div class="pagination-buttons">
+          <button type="button" class="btn btn-outline btn-sm" id="prevPageBtn" disabled>Previous</button>
+          <button type="button" class="btn btn-outline btn-sm" id="nextPageBtn" disabled>Next</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add / Edit Student Modal -->
+  <div class="modal-backdrop" id="studentModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add Student Placement Record</h3>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="studentForm" novalidate>
+        <input type="hidden" id="editRecordId" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="studentIdInput">Student ID *</label>
+            <input type="text" id="studentIdInput" placeholder="e.g., STU1061" required />
+          </div>
+
+          <div class="form-group">
+            <label for="studentNameInput">Full Name *</label>
+            <input type="text" id="studentNameInput" placeholder="e.g., Aarav Sharma" required />
+          </div>
+
+          <div class="form-group">
+            <label for="branchInput">Branch *</label>
+            <select id="branchInput" required>
+              <option value="CSE">CSE</option>
+              <option value="IT">IT</option>
+              <option value="ECE">ECE</option>
+              <option value="EE">EE</option>
+              <option value="ME">ME</option>
+              <option value="CE">CE</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="cgpaInput">CGPA (0.0 – 10.0) *</label>
+            <input type="number" id="cgpaInput" step="0.01" min="0" max="10" placeholder="8.75" required />
+          </div>
+
+          <div class="form-group">
+            <label for="placedInput">Placement Status *</label>
+            <select id="placedInput" required>
+              <option value="Yes">Placed (Yes)</option>
+              <option value="No">Not Placed (No)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="offerTypeInput">Offer Type</label>
+            <select id="offerTypeInput">
+              <option value="On-Campus">On-Campus</option>
+              <option value="Off-Campus">Off-Campus</option>
+              <option value="None">None</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="companyInput">Company Name</label>
+            <input type="text" id="companyInput" placeholder="e.g., IBM, TCS, Google" />
+          </div>
+
+          <div class="form-group">
+            <label for="packageInput">Package (LPA)</label>
+            <input type="number" id="packageInput" step="0.1" min="0" max="200" placeholder="12.5" />
+          </div>
+        </div>
+
+        <p class="form-error" id="formErrorText" role="alert"></p>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="cancelModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveRecordBtn">Save Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <p><strong>College Placement Analytics</strong> • Full-Stack Web & Data Analytics Project</p>
+      <p class="footer-tech">Built with HTML5, CSS3, Vanilla JS, Chart.js, Node.js, Express & MongoDB</p>
+    </div>
+  </footer>
+
+  <!-- Modular ES6 Scripts -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
